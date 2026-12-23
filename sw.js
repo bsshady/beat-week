@@ -1,4 +1,4 @@
-const key='beat-week-v4.1';
+const key='beat-week-v4.2';
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(key);
  await c.addAll(['./','./icon-192.png','./icon-512.png','./manifest.webmanifest'].map(x=>new Request(x,{cache:'reload'})));
