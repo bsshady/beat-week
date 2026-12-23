@@ -1,21 +1,25 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Держи бит • 7 дней</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101015"><title>Держи бит • Ритм-студия</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:570px;padding:20px 14px 60px;background:#101118;color:#faf8ef;font:16px/1.45 system-ui}h1,h2,p{margin:8px 0}h1{font-size:34px;letter-spacing:-1.6px}h2{font-size:21px}small,summary{color:#c4fa76}button,select,textarea{font:inherit;color:inherit;background:#292b38;border:none;border-radius:12px;padding:10px;cursor:pointer;min-height:44px}button{font-weight:650;touch-action:manipulation}nav,section,header{display:flex;gap:5px;margin:12px 0;align-items:center}nav button,b{flex:1;padding:10px 0;text-align:center}button.active,#start,b.on{background:#c4fa76;color:#141624}nav .done{box-shadow:inset 0 -4px #ac83ff}article,details{background:#1b1d28;border-radius:20px;padding:15px;margin-top:12px}header{justify-content:space-between;margin:0}select,textarea,input,#next,.row{width:100%}input{accent-color:#c4fa76;margin:10px 0;height:24px}b{background:#292c39;border-radius:9px}b:nth-child(even){color:#aaa7c3}#tap{background:#bca2ff;color:#151523;flex:2;user-select:none}#start{flex:1}section button{height:68px;font-size:20px}.row{text-align:left;margin:3px 0;font-weight:450}#clock{font: bold 22px monospace}#feedback{min-height:46px;color:#d4c2ff}#next{background:#faf8ef;color:#171824}summary{cursor:pointer}textarea{resize:vertical}#warning{color:#ffbc83}progress{width:100%;accent-color:#bbf575;height:8px}
+*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:20px 14px 80px;background:radial-gradient(ellipse at 80% 0,#231b39,transparent 460px),#101015;color:#faf8ff;font:16px/1.45 system-ui;color-scheme:dark;--g:#c4ff55;--v:#cbb3ff}
+h1,h2,p{margin:8px 0}h1{font-size:clamp(29px,6vw,42px);letter-spacing:-.06em;line-height:1.1}h2{font-size:20px;letter-spacing:-.03em}p{color:#d2cfdc}small,label{font-size:13px;color:#c3bfce}strong,summary{color:var(--g)}button,textarea,select{font:inherit;border:0;border-radius:13px;color:inherit;background:#302f3c;padding:11px;min-height:45px;cursor:pointer;min-width:0}button{font-weight:650;touch-action:manipulation}button:disabled{opacity:.5}button:hover:enabled{filter:brightness(1.13)}header,nav,section,.flex{display:flex;align-items:center;gap:6px;justify-content:space-between;margin:12px 0}nav button,b{flex:1;padding:10px 0;text-align:center}nav button{font-size:14px}.active,#start,#next{background:var(--g);color:#141515}.done{box-shadow:inset 0 -4px #a37aff}article,details{background:#1e1e28;border:1px solid #ffffff13;border-radius:22px;padding:clamp(13px,3vw,23px);margin:12px 0}article{background:linear-gradient(145deg,#282434,#191921 70%)}input[type=range],select,textarea,audio,.row,#next,progress{width:100%}input{accent-color:var(--g)}input[type=range]{height:24px;margin:6px 0}progress{height:6px;accent-color:var(--g)}b{background:#333240;border-radius:10px;transition:transform .06s}b:nth-child(even){color:#aba7bc}b.on{background:var(--g);color:#171717;transform:translateY(-4px);box-shadow:0 0 16px #baff483f}section button{height:72px;font-size:19px}#tap{flex:2;user-select:none;background:var(--v);color:#191429}#tap:active{transform:scale(.97)}#start{flex:1}.row{display:block;text-align:left;margin:5px 0;font-weight:500}#clock{font:bold 26px monospace}#feedback{min-height:46px;color:var(--v)}summary{cursor:pointer;font-weight:650}#warning{color:#ffb584}#brand{font-weight:900;letter-spacing:-1px;font-size:22px}#brand span{color:var(--g)}.flex>*{flex:1}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.tiles button{text-align:left;font-size:14px}#step{color:var(--v);font-weight:bold}canvas{width:100%;height:100px;display:block;margin:10px 0;background:#14141b;border-radius:12px}a{color:var(--v)}#badge{font-size:13px;text-align:right}#stats{white-space:pre-line}#settings{flex-wrap:wrap}#settings select{flex:1 1 125px;font-size:15px}#grid{gap:4px}#words{font-size:23px;color:var(--g);font-weight:800;overflow-wrap:anywhere}[hidden]{display:none!important}
 </style>
-<header><small>РИТМ　/　7 ДНЕЙ</small><span id="total"></span></header>
-<h1>Держи бит</h1><progress id="bar"></progress><nav id="days"></nav>
-<header><strong id="title"></strong><small id="duration"></small></header>
-<article><header><small id="step"></small><span id="clock"></span></header>
-<h2 id="name"></h2><p id="guide"></p>
-<select id="mode" aria-label="Звук"><option>Метроном</option><option>Хип-хоп бит</option><option>Такт бита / такт тишины</option><option>Только таймер</option></select>
-<header><label for="speed" id="tempo"></label><small>4 / 4</small></header><input type="range" min="55" max="160" id="speed">
-<section id="grid"><b>1</b><b>и</b><b>2</b><b>и</b><b>3</b><b>и</b><b>4</b><b>и</b></section>
+<header><div id="brand"><span>▮▏▎</span> Держи бит</div><div id="badge"></div></header>
+<nav id="tabs"></nav>
+<div id="week"><header><strong id="total"></strong><small id="duration"></small></header><progress id="bar"></progress><nav id="days"></nav></div>
+<div class="tiles" id="games" hidden></div>
+<article id="deck"><header><small id="step"></small><span id="clock"></span></header>
+<h1 id="name"></h1><p id="guide"></p><div id="words"></div>
+<button id="shuffle">↻ Новая фраза</button>
+<div class="flex" id="settings"><select id="mode" aria-label="Режим"><option>Метроном</option><option>Бит</option><option>Пропуски</option><option>Без звука</option></select><select id="genre" aria-label="Стиль"><option>Boom bap</option><option>Trap</option><option>Drill</option><option>Lo-fi</option></select><select id="gap" aria-label="Такты тишины"><option>1 такт</option><option>2 такта</option><option>4 такта</option><option>8 тактов</option></select></div>
+<header><label for="speed" id="tempo"></label><label><input type="checkbox" id="auto"> Автотемп</label></header><input type="range" min="55" max="160" id="speed">
+<nav id="grid"><b>1</b><b>и</b><b>2</b><b>и</b><b>3</b><b>и</b><b>4</b><b>и</b></nav>
 <section><button id="start">Старт</button><button id="tap">Тап</button></section>
-<div id="feedback"></div><button id="next">Готово →</button></article>
-<h2>План занятия</h2><div id="list"></div>
-<details open><summary>Мой прогресс</summary><p id="report"></p><textarea id="notes" placeholder="Какой трек? Где сбился?" maxlength="1500" aria-label="Заметки дня"></textarea><p>Заметки и результаты хранятся в этом браузере. Очистка данных сайта удалит их.</p></details>
-<p id="warning"></p>
-<details><summary>Как заниматься и читать результаты</summary><p>На каждую цифру нажимай «Тап» или пробел. На «и» поднимай руку. Во время чтения можно просто отбивать ногой. Таймер останавливается при уходе с экрана. «Готово» отмечает задание вручную.</p><p>Тест даёт такт на подготовку, затем считает попадания в пределах ±60 мс за 32 доли. Пропуски снижают результат. Сравнивай тесты на одном устройстве без Bluetooth. Оценка приблизительная, голос не анализируется.</p><p>Для подражания попробуй In Da Club или Still D.R.E., для триолей — Bad and Boujee. Запись куплета делай отдельно в диктофоне. Для фонограммы удобно второе устройство.</p></details>
+<div id="feedback" aria-live="polite"></div><canvas id="graph" width="900" height="180"></canvas><small id="hint"></small>
+<p id="result"></p><button id="next">Готово →</button></article>
+<div id="lessons"><h2>План занятия</h2><div id="list"></div><textarea id="notes" placeholder="Трек и заметки дня" maxlength="1500" aria-label="Заметки дня"></textarea></div>
+<article id="studio" hidden><h2>Моя запись</h2><p id="mic">Подключи наушники. При старте разреши доступ к микрофону. После четырёх щелчков читай 8 тактов. Звук остаётся на устройстве до новой записи или закрытия страницы.</p><audio controls id="player"></audio><a id="download" hidden>Скачать запись</a><canvas id="voice" width="900" height="180"></canvas><small>Вертикали — доли, сиреневые точки — всплески громкости. Нажми на график, чтобы переслушать фрагмент.</small><p id="analysis"></p></article>
+<article id="summary" hidden><h1>Твой ритм</h1><p id="stats"></p><canvas id="trend" width="900" height="180"></canvas><small>Последние 20 результатов слева направо. Высота показывает процент попаданий.</small><div id="log"></div></article>
+<details><summary>Как читать график и настроить темп</summary><p>Нажимай «Тап» или пробел на цифры. Точки выше центра — поздно, ниже — рано. Зелёная полоса — ±60 мс. Пропуски и лишние удары в играх снижают результат. Калибровка учитывает среднее смещение твоих нажатий и устройства. Для сравнения тестов используй одинаковые настройки.</p><p>Автотемп после 16 и более нажатий за упражнение меняет следующий тренировочный темп на 5 BPM. От 85% — быстрее, ниже 65% — медленнее. В тестах темп фиксирован. Записи скачивай до выхода. Заметки и статистика хранятся в браузере.</p><button id="reset">Сбросить поправку</button></details><p id="warning"></p>
 <script>
 const $=id=>document.getElementById(id),speed=$('speed'),mode=$('mode'),start=$('start'),msg=$('feedback'),cells=[...$('grid').children];
 const tasks=[
@@ -42,70 +46,174 @@ function save(){try{localStorage.beatWeek=JSON.stringify(data)}catch{$('warning'
 let d=data.d,j=data.j,key,test,seconds;
 const complete=i=>plan[i][2].every((_,n)=>data.done[i+'-'+n]);
 function button(parent,label,fn,style=''){let b=document.createElement('button');b.textContent=label;b.className=style;b.onclick=fn;$(parent).append(b)}
-function show(a,b){
-stop();d=data.d=a;j=data.j=b;key=d+'-'+j;save();
-let [title,bpm,items]=plan[d], [id,min,custom]=items[j],task=tasks[id];test=id===8;
-$('days').replaceChildren();$('list').replaceChildren();
-plan.forEach((p,i)=>button('days',i+1,()=>show(i,Math.max(0,p[2].findIndex((_,n)=>!data.done[i+'-'+n]))),(i===d?'active ':'')+(complete(i)?'done':'')));
-items.forEach(([x,m],i)=>button('list',(data.done[d+'-'+i]?'✓ ':'○ ')+tasks[x][0]+(m?' · '+m+' мин':''),()=>{show(d,i);window.scrollTo(0,0)},'row '+(i===j?'active':'')));
-$('total').textContent=plan.filter((_,i)=>complete(i)).length+' из 7 дней';
-$('bar').max=plan.flatMap(p=>p[2]).length;$('bar').value=Object.keys(data.done).length;
-$('title').textContent='День '+(d+1)+' · '+title;$('duration').textContent=items.reduce((s,x)=>s+x[1],0)+' мин'+(items[0][0]===8?' + тест':'');
-$('step').textContent='ШАГ '+(j+1)+' / '+items.length;$('name').textContent=task[0];$('guide').textContent=task[2];
-mode.selectedIndex=task[1];speed.value=test?80:custom||bpm;mode.disabled=test;settings();
-seconds=test?27:data.left[key]||min*60;clock(seconds);
-$('notes').value=data.notes[d]||'';report();
-$('next').disabled=test&&!data.done[key];$('next').textContent=test&&!data.done[key]?'Пройди тест':d===6&&j===items.length-1?'Завершить занятие':'Готово →';
-msg.textContent=data.done[key]?'✓ Выполнено. Можно повторить.':test?'4 удара на подготовку':'Нажимай на цифры или просто слушай.';
-}
-function report(){$('report').textContent=[0,6].map(i=>'День '+(i+1)+' — '+(data.scores[i]?.length?data.scores[i].at(-1)+' из 32':'тест впереди')).join(' · ')}
-$('notes').oninput=e=>{data.notes[d]=e.target.value;save()};
-$('next').onclick=()=>{stop();data.done[key]=true;delete data.left[key];save();if(j+1<plan[d][2].length)show(d,j+1);else if(d<6)show(d+1,0);else{show(d,j);msg.textContent=plan.every((_,i)=>complete(i))?'Вся неделя пройдена! Сравни записи и тесты.':'Занятие завершено. Проверь пропущенные шаги.'}window.scrollTo(0,0)};
-function clock(s){$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function settings(){stop();speed.disabled=test||mode.selectedIndex===3;$('tempo').textContent=mode.selectedIndex===3?'Без звука':speed.value+' BPM';$('tap').disabled=mode.selectedIndex===3}
-speed.oninput=mode.onchange=settings;
+
 function sound(t,f,d,v,noise=false){
 let g=ctx.createGain(),s;
 if(noise){s=ctx.createBufferSource();let buf=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*d),ctx.sampleRate),a=buf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;s.buffer=buf;let hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=f;s.connect(hp).connect(g)}
 else{s=ctx.createOscillator();s.frequency.value=f;if(f===150)s.frequency.exponentialRampToValueAtTime(48,t+.08);s.connect(g)}
 g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(ctx.destination);s.start(t);s.stop(t+d)}
-function quiet(i){return mode.selectedIndex===2&&i%16>=8}
-function tick(){
-while(origin+index*period/2<ctx.currentTime+.1){
-let i=index++,k=i%8,t=origin+i*period/2;if(quiet(i))continue;
-if(!mode.selectedIndex){if(k%2===0)sound(t,k?750:1200,.075,.32)}
-else{sound(t,6500,.055,k%2?.09:.17,true);if([0,3,4].includes(k))sound(t,150,.29,.65);if(k===2||k===6)sound(t,1200,.19,.42,true);if(!k)sound(t,980,.06,.12)}
-}}
 
+data.log??=[];data.offset??=0;data.badges??={};data.days??={};data.best??={};
+let page=0,game=0,kind,item,stream,rec,url,waiting=false,events=[],errors=[],patterns=[],extra=0,lastCue,remain,stepSize,total,recording=false,roundName;
+const games=[
+['Снайпер ритма','Попади в 50 долей подряд. Промах обнуляет серию. У тебя 80 долей.'],
+['Укради флоу','Слушай высокий звук на фоне счёта. Через такт повтори его рисунок на цифры и «и». Всего 4 пары.'],
+['Не потеряй бит','Один такт звука, затем тишина на 1, 2, 4 и 8 тактов по очереди. Нажимай и в паузах.'],
+['Фристайл','Вплетай слово в текст. Каждые 4 такта появится новое. Нажимать не обязательно.'],
+['Босс дня','По 4 такта на этап. Сначала все доли, затем только 2 и 4, затем все доли с пропадающим битом. Цель — 80%.'],
+['Калибровка','В наушниках нажимай под каждый щелчок 16 раз после отсчёта. Держи естественный темп. Поправка применяется к следующим нажатиям.']];
+const words='неон волна подъезд район рассвет экран бас маршрут мост огонь закат трамвай туман бит кеды балкон скорость сигнал луна асфальт'.split(' ');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function phrase(){ $('words').textContent=pick(['Слышу','Ловлю','Вижу','Ищу'])+' / '+pick(['новый','тихий','свой','яркий'])+' / '+pick(['ритм','мир','звук','след'])+' / '+pick(['внутри','в ночи','вдали','в пути'])}
+$('shuffle').onclick=phrase;
+function clock(s){$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function award(){let count=Object.keys(data.done).length,xp=count*20+data.log.reduce((s,r)=>s+r.xp,0),last=data.log.at(-1),rank=['Сосед бита','Иногда попадаю','Начинающий MC','Повелитель такта','Хозяин флоу','Старрутин Прайм'][[21,41,61,81,96].filter(n=>last?.pct>=n).length];$('badge').textContent=xp+' XP · '+rank;return xp}
+function stats(){
+let dates=Object.keys(data.days).sort(),run=0,today=new Date();today.setHours(0,0,0,0);
+if(!data.days[today.toDateString()])today.setDate(today.getDate()-1);
+while(data.days[today.toDateString()]){run++;today.setDate(today.getDate()-1)}
+$('stats').textContent='Серия дней · '+run+'   /   Всего дней · '+dates.length+'\n'+[0,6].map(i=>'Тест '+(i+1)+' дня · '+(data.scores[i]?.length?data.scores[i].at(-1)+' из 32':'впереди')).join('\n')+'\nНаграды · '+(Object.keys(data.badges).join(' • ')||'Пройди первое задание')+'\nРекорды\n'+(Object.entries(data.best).map(([k,v])=>k+' — '+v+'%').join('\n')||'Сыграй первую партию');
+let c=clear('trend'),rows=data.log.slice(-20);$('log').replaceChildren();
+rows.forEach((r,i)=>{c.fillStyle=r.pct>=80?'#c4ff55':'#cbb3ff';c.fillRect(10+i*44,175-r.pct*1.65,32,3+r.pct*1.65)});
+rows.reverse().forEach(r=>{let p=document.createElement('p');p.textContent=r.date+' · '+r.name+' · '+r.bpm+' BPM · '+r.pct+'%';$('log').append(p)})}
+function mark(){data.days[new Date().toDateString()]=1;data.badges['Первый шаг']=1;if(plan.every((_,i)=>complete(i)))data.badges['Вся неделя']=1;save();award()}
+function show(p=page,a=d,b=j,g=game){
+if(waiting)return;stop();page=p;game=g;d=data.d=a;j=data.j=b;key=d+'-'+j;save();award();
+let [title,bpm,items]=plan[d];item=items[j];test=p===0&&item[0]===8;kind=p===1?g:p===2?6:test?7:8;
+for(let id of ['week','lessons','next'])$(id).hidden=p!==0;
+$('games').hidden=p!==1;$('deck').hidden=p===3;$('summary').hidden=p!==3;$('studio').hidden=p!==2;
+for(let id of ['tabs','days','list','games'])$(id).replaceChildren();
+['Неделя','Игры','Студия','Прогресс'].forEach((t,i)=>button('tabs',t,()=>show(i),p===i?'active':''));
+if(p===3)return stats();
+games.forEach(([t],i)=>button('games',t,()=>show(1,d,j,i),g===i?'active':''));
+plan.forEach((x,i)=>button('days',i+1,()=>show(0,i,Math.max(0,x[2].findIndex((_,n)=>!data.done[i+'-'+n]))),(i===d?'active ':'')+(complete(i)?'done':'')));
+items.forEach(([x,m],i)=>button('list',(data.done[d+'-'+i]?'✓ ':'○ ')+tasks[x][0]+(m?' · '+m+' мин':''),()=>{show(0,d,i);window.scrollTo(0,0)},'row '+(i===j?'active':'')));
+button('list',(data.badges['Босс '+(d+1)]?'✓ ':'')+'Босс дня →',()=>{show(1,d,j,4);window.scrollTo(0,0)});
+$('total').textContent=plan.filter((_,i)=>complete(i)).length+' из 7 дней';
+$('bar').max=plan.flatMap(x=>x[2]).length;$('bar').value=Object.keys(data.done).length;
+$('duration').textContent=items.reduce((s,x)=>s+x[1],0)+' мин'+(items[0][0]===8?' + тест':'');
+$('notes').value=data.notes[d]||'';
+let task=tasks[item[0]],desc=p===0?[task[0],task[2]]:p===1?games[g]:['Запись под бит','В наушниках прочитай 8 тактов после отсчёта. Записывается только микрофон. Сохрани дубль перед повтором.'];
+if(p===0&&item[0]===7)desc[1]='Открой «Студию», запиши куплет и скачай его. В дни 1 и 7 используй один темп и стиль. Затем вернись сюда и отметь шаг.';
+$('name').textContent=roundName=desc[0];$('guide').textContent=desc[1];
+$('step').textContent=p===0?'ДЕНЬ '+(d+1)+' / '+title.toUpperCase()+' · '+(j+1)+'/'+items.length:p===1?'ИГРА '+(g+1)+' / 6':'МИКРОФОН';
+$('shuffle').hidden=p!==0||item[0]!==3;$('words').textContent='';if(!$('shuffle').hidden)phrase();
+mode.selectedIndex=p===0?task[1]:[1,0,2,1,1,0,1][kind];mode.disabled=kind!==8;
+$('auto').checked=!!data.auto;$('auto').disabled=test||kind===5;
+speed.value=test||kind===5?80:data.auto&&data.bpm||item[2]||bpm;
+$('next').disabled=test&&!data.done[key];$('next').textContent=$('next').disabled?'Пройди тест':j===items.length-1?'Завершить день':'Готово →';
+msg.textContent=data.done[key]&&p===0?'✓ Выполнено':kind===8?'Стартуй в своём темпе':'Сначала 4 удара отсчёта';
+$('result').textContent='';errors=[];plot();settings()}
+function settings(){stop();let silent=mode.selectedIndex===3;
+speed.disabled=test||kind===5||silent;$('genre').disabled=![1,2].includes(mode.selectedIndex);$('gap').hidden=mode.selectedIndex!==2||kind===2;
+$('tempo').textContent=silent?'Таймер':speed.value+' BPM';$('tap').disabled=silent||[3,6].includes(kind);
+total=[80,32,80,32,48,16,32,32,0][kind];remain=kind===8?data.left[key]||item[1]*60:(total+4)*60/+speed.value;clock(Math.ceil(remain));
+$('hint').textContent='Рано ↓   •   Поздно ↑   •   Поправка '+data.offset+' мс';$('graph').hidden=$('hint').hidden=$('tap').disabled}
+$('notes').oninput=e=>{data.notes[d]=e.target.value;save()};
+$('next').onclick=()=>{stop();data.done[key]=true;delete data.left[key];mark();if(j+1<plan[d][2].length)show(0,d,j+1);else if(!complete(d))show(0,d,plan[d][2].findIndex((_,i)=>!data.done[d+'-'+i]));else if(d<6)show(0,d+1,0);else show(3);window.scrollTo(0,0)};
+$('auto').onchange=()=>{data.auto=$('auto').checked;save()};
+$('reset').onclick=()=>{stop();data.offset=0;save();settings()};
+speed.oninput=mode.onchange=$('genre').onchange=$('gap').onchange=settings;
+function clear(id){let c=$(id).getContext('2d');c.clearRect(0,0,900,180);return c}
+function plot(){let c=clear('graph');c.fillStyle='#283928';c.fillRect(0,60,900,60);c.fillStyle='#80937c';c.fillRect(0,89,900,2);errors.slice(-32).forEach((e,i)=>{c.fillStyle=Math.abs(e)<=60?'#c4ff55':'#ff9678';c.beginPath();c.arc(16+i*28,90-Math.max(-80,Math.min(80,e/2)),8,0,7);c.fill()})}
+function silent(i){let bar=Math.floor(i/8);if(i<0)return false;if(kind===2)return ![0,2,5,10,19].includes(bar);if(kind===4)return bar===9||bar===11;return mode.selectedIndex===2&&bar%(1+2**$('gap').selectedIndex)!==0}
+function play(i,t){
+if(i<0){if(i%2===0)sound(t,i===-8?1200:760,.08,.28);return}
+if(mode.selectedIndex===3||silent(i))return;
+let k=i%8,g=$('genre').selectedIndex;
+if(kind===1){if(i%16<8&&patterns[Math.floor(i/16)].includes(k))sound(t,1450,.13,.5);if(!(k%2))sound(t,320,.07,.15);return}
+if(!mode.selectedIndex){if(k%2===0)sound(t,k?750:1200,.075,.32);return}
+let off=g===3&&k%2?period*.09:0;
+sound(t+off,g===3?3400:6200,.055,k%2?.08:.15,true);
+if([[0,3,4],[0,3,6],[0,3,5,7],[0,4,7]][g].includes(k))sound(t+off,150,g===1?.55:.31,.68);
+if((g===1||g===2)?k===4:[2,6].includes(k))sound(t,1100,.22,.46,true);
+if((g===1&&k===7)||(g===2&&k%3===0))sound(t+period/4,7000,.05,.1,true);
+if(!k)sound(t,980,.06,.12)}
+function tick(){while(origin+index*period/2<Math.min(ctx.currentTime+.12,origin+base)){if(origin+index*period/2>=ctx.currentTime-.01)play(index,origin+index*period/2);index++}}
 function stop(){
 if(!ctx)return;
-if(!test){data.left[key]=seconds;save()}
-cancelAnimationFrame(frame);clearInterval(timer);ctx.close();ctx=null;cells.forEach(c=>c.className='');start.textContent='Старт';msg.textContent=test?'Тест начнётся заново':'Пауза'}
+if(!waiting&&kind===8&&remain>0){data.left[key]=remain;save()}
+cancelAnimationFrame(frame);clearInterval(timer);if(rec?.state==='recording')rec.stop();stream?.getTracks().forEach(t=>t.stop());stream=null;
+ctx.close();ctx=null;cells.forEach(c=>c.className='');start.textContent='Старт';msg.textContent=kind===8?'Пауза':'Остановлено';if(kind!==8)clock(Math.ceil((total+4)*period))}
 function draw(){
-if(!ctx)return;
-let t=ctx.currentTime-origin,i=Math.floor(t*2/period);
-cells.forEach((c,j)=>c.classList.toggle('on',mode.selectedIndex!==3&&i>=0&&!quiet(i)&&i%8===j));
-seconds=Math.max(0,Math.ceil(base-t));clock(seconds);
-if(test&&t<3)msg.textContent='Приготовься… '+Math.max(1,Math.ceil((3-t)/period));
-else if(test&&prev<4)msg.textContent='Нажимай!';
-if(t>=base){
-stop();if(test){(data.scores[d]??=[]).push(hits);data.done[key]=true;show(d,j);msg.textContent='Попаданий: '+hits+' из 32. Нажми «Готово».'}
-else{delete data.left[key];save();seconds=plan[d][2][j][1]*60;msg.textContent='Время вышло! Отметь задание кнопкой «Готово».'}return}
-frame=requestAnimationFrame(draw)}
-start.onclick=()=>{
-if(ctx)return stop();
-ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();period=60/+speed.value;origin=ctx.currentTime+.25;index=hits=0;prev=-1;base=test?27:seconds;
-if(mode.selectedIndex!==3){timer=setInterval(tick,25);tick()}
-start.textContent='Стоп';msg.textContent=mode.selectedIndex===3?'Таймер идёт':'Раз и два и три и четыре и';draw()};
+if(!ctx)return;let t=ctx.currentTime-origin,i=Math.floor(t*2/period),bar=Math.floor(i/8);
+remain=Math.max(0,Math.ceil(base-t));clock(remain);
+cells.forEach((c,j)=>c.classList.toggle('on',i>=0&&!silent(i)&&i%8===j&&mode.selectedIndex!==3));
+if(i<0)msg.textContent='Приготовься · '+Math.min(4,Math.ceil(-i/2));
+else if(lastCue!==bar){lastCue=bar;
+if(kind===3&&bar<8&&bar%4===0)$('words').textContent=pick(words);
+if(kind===1)$('words').textContent=bar%2?'Повтори':'Слушай';
+if(kind===4)$('words').textContent=bar<4?'Все доли':bar<8?'Только 2 и 4':'Все доли + паузы';
+if(kind===2&&[0,2,5,10,19].includes(bar))$('words').textContent=['Пауза · 1 такт','Пауза · 2 такта','Пауза · 4 такта','Пауза · 8 тактов','Финиш'][[0,2,5,10,19].indexOf(bar)];
+if(bar===0)msg.textContent=$('tap').disabled?'Идёт занятие':'Лови ритм'}
+if(t>=base){finish();return}frame=requestAnimationFrame(draw)}
+let streak=0,longest=0;
 function tap(){
-if(!ctx){msg.textContent='Сначала нажми «Старт»';return}
-if(mode.selectedIndex===3)return;
-let t=ctx.currentTime-origin,n=Math.round(t/period);
-if(n<0||n<=prev||test&&(n<4||n>=36))return;
-prev=n;let e=Math.round((t-n*period)*1000),ok=Math.abs(e)<=60;if(ok)hits++;
-msg.textContent=(ok?'В долю':e<0?'Раньше на '+(-e)+' мс':'Позже на '+e+' мс')+(test?' · '+hits+' из 32':'')}
-$('tap').onpointerdown=tap;
-document.onkeydown=e=>{if(e.code==='Space'&&!['TEXTAREA','SELECT','SUMMARY'].includes(e.target.tagName)){e.preventDefault();if(!e.repeat)tap()}};
+if(!ctx||waiting||$('tap').disabled)return;
+let t=ctx.currentTime-origin-(kind===5?0:data.offset/1000);
+if(t< -period/4||t>=base)return;
+let n=Math.round(t/stepSize),e=Math.round((t-n*stepSize)*1000);
+if(kind===1&&n%16<8)return;
+let target=events[n];if(!target||target.e!=null){extra++;streak=0;return}
+target.e=e;errors.push(e);plot();let ok=Math.abs(e)<=60;if(ok)hits++;
+streak=ok?(prev===n-1?streak+1:1):0;longest=Math.max(longest,streak);prev=n;
+msg.textContent=(ok?'В долю':e<0?'Раньше на '+(-e)+' мс':'Позже на '+e+' мс')+(kind===0?' · Серия '+streak+'/50':' · '+hits+' попаданий');
+if(kind===0&&streak>=50){events.length=n+1;finish()}}
+function finish(){
+if(kind===8&&errors.length){let first=events.findIndex(x=>x?.e!=null);events=events.slice(first,prev+1)}let count=events.filter(Boolean).length,score=Math.round(100*hits/Math.max(1,count+extra)),avg=Math.round(errors.reduce((a,b)=>a+b,0)/Math.max(1,errors.length));
+stop();clock(0);msg.textContent='Готово!';
+if(kind===8){delete data.left[key];remain=item[1]*60;save()}
+if(kind===5){if(errors.length<12){msg.textContent='Нужно минимум 12 нажатий. Повтори.';return}
+let median=errors.slice().sort((a,b)=>a-b)[Math.floor(errors.length/2)];if(Math.abs(median)>180||errors.filter(x=>Math.abs(x-median)<90).length<10){msg.textContent='Большой разброс. Попробуй ещё раз.';return}data.offset=median;settings();msg.textContent='Поправка сохранена · '+median+' мс';save();return}
+if(kind===6||kind===3||kind===8&&errors.length<16){if(kind===3)data.badges['Фристайл']=1;mark();return}
+if(test){(data.scores[d]??=[]).push(hits);data.done[key]=true;$('next').disabled=false;$('next').textContent='Готово →'}
+if(kind===4&&score>=80)data.badges['Босс '+(d+1)]=1;
+if(kind===0&&longest>=50)data.badges['Снайпер']=1;
+if(score>=90)data.badges['Точный слух']=1;
+let advice=!errors.length?'Попробуй нажимать на каждую нужную долю.':Math.abs(avg)<20?'Среднее смещение в пределах 20 мс.':avg<0?'Спешишь на '+(-avg)+' мс. Дождись удара.':'Отстаёшь на '+avg+' мс. Подготовь движение раньше.';
+let bpm=+speed.value;
+if(kind===4)advice=(score>=80?'Босс побеждён! ':'Попробуй ещё раз. ')+advice;if(data.auto&&!test&&errors.length>=16){data.bpm=Math.max(55,Math.min(160,bpm+(score>=85?5:score<65?-5:0)));advice+=' Следующий темп · '+data.bpm+' BPM.'}
+let xp=Math.round(score/5);data.log.push({date:new Date().toLocaleDateString('ru'),name:roundName,bpm,pct:score,xp});
+data.best[roundName]=Math.max(data.best[roundName]||0,score);mark();
+msg.textContent=hits+' из '+count+' · '+score+'% · +'+xp+' XP';
+$('result').textContent=(kind===0?'Лучшая серия · '+longest+' / 50. ':'')+'Пропуски · '+(count-errors.length)+'. Лишние · '+extra+'. '+advice}
+start.onclick=async()=>{
+if(waiting)return;if(ctx)return stop();waiting=true;start.disabled=true;
+try{
+ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+if(kind===6){stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});if(!ctx||document.hidden)throw Error();setupMic()}
+period=60/+speed.value;stepSize=kind===1?period/2:period;
+base=kind===8?remain:total*period;origin=ctx.currentTime+.25+(kind===8?0:4*period);index=kind===8?0:-8;
+prev=-1;hits=extra=longest=streak=0;lastCue=null;errors=[];plot();$('result').textContent='';
+patterns=Array.from({length:4},()=>[0,1+Math.floor(Math.random()*3),4+Math.floor(Math.random()*2),6+Math.floor(Math.random()*2)]);
+events=Array.from({length:Math.round(base/stepSize)},(_,n)=>kind===1?(n%16>=8&&patterns[Math.floor(n/16)].includes(n%8)?{}:null):kind===4&&n>=16&&n<32&&n%2===0?null:{});
+if(kind===6){rec.origin=origin-ctx.currentTime;rec.beat=period;rec.start();$('mic').textContent='Идёт запись. Нажми «Стоп», чтобы сохранить дубль.'}
+start.textContent='Стоп';timer=setInterval(tick,25);tick();draw()
+}catch(e){stop();stream?.getTracks().forEach(t=>t.stop());msg.textContent=kind===6?'Проверь доступ к микрофону и открой сайт по HTTPS.':'Не удалось запустить звук. Попробуй снова.'}
+finally{waiting=false;start.disabled=false}};
+$('tap').onpointerdown=tap;document.onkeydown=e=>{if(e.code==='Space'&&!['TEXTAREA','SELECT','SUMMARY','AUDIO','INPUT'].includes(e.target.tagName)){e.preventDefault();if(!e.repeat)tap()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});window.onpagehide=stop;
-show(d,j)
+function setupMic(){
+let r=rec=new MediaRecorder(stream),parts=[];
+r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+r.onstop=async()=>{
+if(rec!==r)return;
+let blob=new Blob(parts,{type:r.mimeType});if(url)URL.revokeObjectURL(url);
+$('player').src=$('download').href=url=URL.createObjectURL(blob);$('download').hidden=false;
+$('download').download='beat-'+Date.now()+(r.mimeType.includes('mp4')?'.m4a':'.webm');
+$('mic').textContent='Дубль готов. Скачай его перед следующей записью.';$('analysis').textContent='Анализ…';
+let ac=new AudioContext();
+try{let audio=await ac.decodeAudioData(await blob.arrayBuffer());if(rec!==r)return;
+let a=audio.getChannelData(0),size=Math.round(audio.sampleRate*.02),levels=[],c=clear('voice'),peaks=[];
+for(let i=0;i<a.length;i+=size){let sum=0;for(let k=i;k<Math.min(i+size,a.length);k++)sum+=a[k]*a[k];levels.push(Math.sqrt(sum/size))}
+let high=Math.max(.001,...levels),w=900/levels.length;
+c.fillStyle='#779668';levels.forEach((v,i)=>c.fillRect(i*w,90-v/high*75,w,150*v/high));
+c.fillStyle='#ffffff88';for(let t=r.origin;t<audio.duration;t+=r.beat)c.fillRect(900*t/audio.duration,0,2,180);
+for(let i=3;i<levels.length;i++){let t=i*.02;if(t<r.origin-.1||t-(peaks.at(-1)??-1)<.14||levels[i]<Math.max(.009,high*.12,levels[i-2]*2))continue;peaks.push(t);c.fillStyle='#d5afff';c.beginPath();c.arc(i*w,18,6,0,7);c.fill()}
+let near=peaks.filter(t=>Math.abs(t-r.origin-Math.round((t-r.origin)/r.beat)*(r.beat))<.08).length;
+$('analysis').textContent=peaks.length?'Всплесков · '+peaks.length+'. Рядом с долей (±80 мс) · '+near+'. Это ориентир. Синкопы, дыхание и задержка микрофона влияют на результат.':'Явных атак не слышно. Проверь микрофон и начни после отсчёта.';
+$('voice').onclick=e=>{if($('player').readyState){$('player').currentTime=e.offsetX/$('voice').clientWidth*audio.duration;$('player').play()}}
+}catch{$('analysis').textContent='Браузер не смог разобрать звук. Проверь дубль в плеере.'}finally{ac.close()}
+}}
+show()
 </script></html>
