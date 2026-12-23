@@ -7,6 +7,19 @@ h1,h2,p{margin:8px 0}h1{font-size:clamp(29px,6vw,42px);letter-spacing:-.06em;lin
 <nav id="tabs"></nav>
 <div id="week"><header><strong id="total"></strong><small id="duration"></small></header><progress id="bar"></progress><nav id="days"></nav></div>
 <div class="tiles" id="games" hidden></div>
+<details id="library"><summary id="libtitle">＋ Свой бит · определить BPM</summary>
+<p>Выбери MP3, WAV или другой поддерживаемый аудиофайл. Он останется в этой вкладке до перезагрузки. Лучше всего подходят биты с постоянным темпом.</p>
+<input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" style="width:100%" aria-label="Загрузить бит">
+<p id="info" role="status"></p>
+<div id="controls" hidden>
+<label><input type="checkbox" id="use"> Играть мой бит</label>
+<div class="flex"><label>BPM<input id="rate" type="number" min="35" max="300" step="0.1"></label><button id="half">÷ 2</button><button id="double">× 2</button></div>
+<label>Первая доля от начала трека, с<input type="number" id="offset" min="0" step="0.01"></label>
+<div class="flex"><button id="minus">−20 мс</button><button id="plus">+20 мс</button><button id="restore">Авто</button></div>
+<label><input id="clicks" type="checkbox"> Щелчки поверх бита</label>
+<p><small>Если щелчки звучат раньше ударов, уменьши время первой доли. Если темп расходится постепенно, поправь BPM. Трек повторяется по кругу. В контрольных тестах, калибровке и «Укради флоу» остаётся встроенный звук.</small></p>
+<button id="practice" class="active" style="width:100%;margin-bottom:10px">Под бит · 50 попаданий</button><button id="remove">Убрать трек</button></div></details>
+<style>#library input[type=number]{display:block;background:#12121a;color:white;border:1px solid #676273;border-radius:10px;padding:9px;font:inherit;width:100%;min-width:0}#library .flex>*{min-width:0}#library{overflow-wrap:anywhere}#library label{font-size:15px}#library input[type=checkbox]{width:18px;height:18px;vertical-align:middle}#file::file-selector-button{background:#cbb3ff;color:#151523;border:0;border-radius:9px;padding:12px}#library button{padding:9px;font-size:14px}</style>
 <article id="deck"><header><small id="step"></small><span id="clock"></span></header>
 <h1 id="name"></h1><p id="guide"></p><div id="words"></div>
 <button id="shuffle">↻ Новая фраза</button>
@@ -84,7 +97,7 @@ for(let id of ['week','lessons','next'])$(id).hidden=p!==0;
 $('games').hidden=p!==1;$('deck').hidden=p===3;$('summary').hidden=p!==3;$('studio').hidden=p!==2;
 for(let id of ['tabs','days','list','games'])$(id).replaceChildren();
 ['Неделя','Игры','Студия','Прогресс'].forEach((t,i)=>button('tabs',t,()=>show(i),p===i?'active':''));
-if(p===3)return stats();
+$('library').hidden=p===3;if(p===3)return stats();
 games.forEach(([t],i)=>button('games',t,()=>show(1,d,j,i),g===i?'active':''));
 plan.forEach((x,i)=>button('days',i+1,()=>show(0,i,Math.max(0,x[2].findIndex((_,n)=>!data.done[i+'-'+n]))),(i===d?'active ':'')+(complete(i)?'done':'')));
 items.forEach(([x,m],i)=>button('list',(data.done[d+'-'+i]?'✓ ':'○ ')+tasks[x][0]+(m?' · '+m+' мин':''),()=>{show(0,d,i);window.scrollTo(0,0)},'row '+(i===j?'active':'')));
@@ -104,8 +117,107 @@ speed.value=test||kind===5?80:data.auto&&data.bpm||item[2]||bpm;
 $('next').disabled=test&&!data.done[key];$('next').textContent=$('next').disabled?'Пройди тест':j===items.length-1?'Завершить день':'Готово →';
 msg.textContent=data.done[key]&&p===0?'✓ Выполнено':kind===8?'Стартуй в своём темпе':'Сначала 4 удара отсчёта';
 $('result').textContent='';errors=[];plot();settings()}
-function settings(){stop();let silent=mode.selectedIndex===3;
-speed.disabled=test||kind===5||silent;$('genre').disabled=![1,2].includes(mode.selectedIndex);$('gap').hidden=mode.selectedIndex!==2||kind===2;
+let track=null,source=null,original,loading=false;
+const custom=()=>!!track&&$('use').checked&&![1,5,7].includes(kind);
+function detect(buffer){
+ const a=buffer.getChannelData(0),sr=buffer.sampleRate,hop=Math.round(sr/200),hz=sr/hop;
+ const N=Math.floor(Math.min(a.length,90*sr)/hop),env=new Float32Array(N);
+ let low=0,last=0,old=0,bass=0,sum=0;
+ for(let i=0;i<N;i++){
+  let h=0,l=0;
+  for(let k=i*hop;k<(i+1)*hop;k++){
+   let x=a[k];low+=.045*(x-low);l+=low*low;h+=(x-last)**2;last=x
+  }
+  h=Math.sqrt(h);l=Math.sqrt(l);
+  env[i]=Math.max(0,h-old)+1.4*Math.max(0,l-bass);old=h;bass=l;sum+=env[i]
+ }
+ let peaks=[],max=0,mean=sum/N;
+ for(let i=0;i<N;i++){
+  if(env[i]<mean*1.6)continue;
+  let p=peaks.at(-1);
+  if(p&&i-p.i<10){if(env[i]>p.v){p.v=env[i];p.i=i}}else peaks.push({i,v:env[i]})
+ }
+ if(peaks.length<5)return null;
+ max=Math.max(...peaks.map(p=>p.v));
+ const hist=new Float64Array(Math.ceil(hz*6)+10);
+ for(let [n,p] of peaks.entries()){
+  p.w=Math.sqrt(p.v/max);
+  for(let j=n-1;j>=0;j--){let q=peaks[j],dist=p.i-q.i;if(dist>hist.length-5)break;
+   for(let z=-4;z<=4;z++)hist[dist+z]+=p.w*q.w*Math.exp(-z*z/6)
+  }
+ }
+ const corr=x=>hist[Math.floor(x)]*(1-x%1)+hist[Math.ceil(x)]*(x%1);
+ let best=0,bpm=0;
+ for(let n=550;n<=2000;n++){
+  let lag=600*hz/n,s=0;
+  for(let k=1;k<=5;k++)s+=corr(lag*k)/Math.sqrt(k);
+  s+=.22*(corr(lag/2)-corr(lag/4));s*=1-.12*Math.abs(Math.log2(n/1050));
+  if(s>best){best=s;bpm=n/10}
+ }
+ if(!bpm)return null;
+ let phase=0,fit=0,chosen=bpm;
+ for(let n=Math.round(bpm*10)-12;n<=Math.round(bpm*10)+12;n++){
+  let lag=600*hz/n,bins=new Float64Array(100);
+  for(let p of peaks){let k=Math.round(p.i/lag*100)%100;for(let z=-5;z<=5;z++)bins[(k+100+z)%100]+=p.w*(6-Math.abs(z))}
+  for(let k=0;k<100;k++)if(bins[k]>fit){fit=bins[k];phase=k*lag/100;chosen=n/10}
+ }
+ let lag=60*hz/chosen,first=peaks.find(p=>p.w>.25)?.i||0;
+ phase+=Math.round((first-phase)/lag)*lag;
+ return {bpm:chosen,offset:Math.max(0,phase/hz),weak:fit<peaks.reduce((s,p)=>s+p.w,0)*1.25||peaks.length<10}
+}
+function syncTrack(){
+ if(!track)return;
+ let rate=Math.min(300,Math.max(35,+$('rate').value||original.bpm));
+ $('rate').value=+rate.toFixed(1);
+ $('offset').value=Math.min(track.duration-.1,Math.max(0,+$('offset').value||0)).toFixed(3);
+ settings()
+}
+function restore(){ $('rate').value=original.bpm;$('offset').value=original.offset;syncTrack() }
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f||waiting)return;
+ stop();loading=true;start.disabled=e.target.disabled=true;$('info').textContent='Определяю темп…';
+ try{
+ if(f.size>80000000)throw Error('Выбери файл до 80 МБ.');
+ let decoder=new OfflineAudioContext(1,1,22050);
+ let buf=await decoder.decodeAudioData(await f.arrayBuffer());
+ if(buf.duration<4)throw Error('Нужен фрагмент от 4 секунд.');
+ let result=detect(buf);
+ track=buf;original=result||{bpm:90,offset:0};
+ $('controls').hidden=false;$('use').checked=true;
+ $('info').textContent=f.name+' · '+Math.floor(buf.duration)+' с · '+(result?(result.weak?'Примерно ':'')+result.bpm+' BPM. Проверь по щелчкам.':'Пульс не найден. Укажи BPM вручную, пока выставлено 90.');
+ restore()
+ }catch(err){$('info').textContent=err.name==='EncodingError'?'Не удалось прочитать файл. Попробуй MP3 или WAV.':err.message}
+ finally{loading=false;start.disabled=e.target.disabled=false;e.target.value=''}
+};
+$('rate').onchange=$('offset').onchange=syncTrack;
+$('use').onchange=()=>{if($('use').checked)syncTrack();else show()};
+$('restore').onclick=restore;
+for(let [id,m] of [['half',.5],['double',2]])$(id).onclick=()=>{$('rate').value=+$('rate').value*m;syncTrack()};
+for(let [id,m] of [['minus',-.02],['plus',.02]])$(id).onclick=()=>{$('offset').value=+$('offset').value+m;syncTrack()};
+$('practice').onclick=()=>{$('use').checked=true;$('library').open=false;show(1,d,j,0);$('deck').scrollIntoView()};
+$('remove').onclick=()=>{stop();track=null;$('controls').hidden=true;$('info').textContent='';$('use').checked=false;show()};
+function startTrack(){
+ let from=+$('offset').value,beats=Math.floor((track.duration-from+.0001)/period);
+ if(beats<1)throw Error('track-short');
+ let size=beats>=4?beats-beats%4:beats;
+ source=ctx.createBufferSource();source.buffer=track;source.loop=true;source.loopStart=from;source.loopEnd=Math.min(track.duration,from+size*period);
+ let gain=ctx.createGain();source.connect(gain).connect(ctx.destination);gain.gain.value=.78;
+ for(let n=0;n<base/period;n+=4)gain.gain.setTargetAtTime(silent(n*2)?0:.78,origin+n*period,.003);
+ source.start(origin,from);source.stop(origin+base)
+}
+
+function settings(){stop();
+let own=custom();
+$('practice').textContent=own?'Сыграть в «Снайпера»':'Тренироваться под свой бит →';
+$('practice').hidden=kind===0&&own;
+$('libtitle').textContent=own?'♫ Мой бит · '+$('rate').value+' BPM':track?($('use').checked?'Мой бит · в этом режиме встроенный звук':'Мой бит · выключен'):'＋ Свой бит · определить BPM';
+$('mode').hidden=$('genre').hidden=own;
+$('auto').disabled=own||test||kind===5;
+$('auto').checked=!own&&!!data.auto;
+speed.min=own?35:55;speed.max=own?300:160;speed.step=own?.1:1;
+if(own){speed.value=$('rate').value;mode.selectedIndex=kind===2||kind===8&&item[0]===4?2:1}
+let silent=mode.selectedIndex===3;
+speed.disabled=own||test||kind===5||silent;$('genre').disabled=![1,2].includes(mode.selectedIndex);$('gap').hidden=mode.selectedIndex!==2||kind===2;
 $('tempo').textContent=silent?'Таймер':speed.value+' BPM';$('tap').disabled=silent||[3,6].includes(kind);
 total=[80,32,80,32,48,16,32,32,0][kind];remain=kind===8?data.left[key]||item[1]*60:(total+4)*60/+speed.value;clock(Math.ceil(remain));
 $('hint').textContent='Рано ↓   •   Поздно ↑   •   Поправка '+data.offset+' мс';$('graph').hidden=$('hint').hidden=$('tap').disabled}
@@ -119,7 +231,7 @@ function plot(){let c=clear('graph');c.fillStyle='#283928';c.fillRect(0,60,900,6
 function silent(i){let bar=Math.floor(i/8);if(i<0)return false;if(kind===2)return ![0,2,5,10,19].includes(bar);if(kind===4)return bar===9||bar===11;return mode.selectedIndex===2&&bar%(1+2**$('gap').selectedIndex)!==0}
 function play(i,t){
 if(i<0){if(i%2===0)sound(t,i===-8?1200:760,.08,.28);return}
-if(mode.selectedIndex===3||silent(i))return;
+if(mode.selectedIndex===3||silent(i))return;if(custom()){if($('clicks').checked&&i%2===0)sound(t,i%8?830:1400,.07,.45);return}
 let k=i%8,g=$('genre').selectedIndex;
 if(kind===1){if(i%16<8&&patterns[Math.floor(i/16)].includes(k))sound(t,1450,.13,.5);if(!(k%2))sound(t,320,.07,.15);return}
 if(!mode.selectedIndex){if(k%2===0)sound(t,k?750:1200,.075,.32);return}
@@ -134,7 +246,7 @@ function stop(){
 if(!ctx)return;
 if(!waiting&&kind===8&&remain>0){data.left[key]=remain;save()}
 cancelAnimationFrame(frame);clearInterval(timer);if(rec?.state==='recording')rec.stop();stream?.getTracks().forEach(t=>t.stop());stream=null;
-ctx.close();ctx=null;cells.forEach(c=>c.className='');start.textContent='Старт';msg.textContent=kind===8?'Пауза':'Остановлено';if(kind!==8)clock(Math.ceil((total+4)*period))}
+source=null;ctx.close();ctx=null;cells.forEach(c=>c.className='');start.textContent='Старт';msg.textContent=kind===8?'Пауза':'Остановлено';if(kind!==8)clock(Math.ceil((total+4)*period))}
 function draw(){
 if(!ctx)return;let t=ctx.currentTime-origin,i=Math.floor(t*2/period),bar=Math.floor(i/8);
 remain=Math.max(0,Math.ceil(base-t));clock(remain);
@@ -172,25 +284,25 @@ if(kind===0&&longest>=50)data.badges['Снайпер']=1;
 if(score>=90)data.badges['Точный слух']=1;
 let advice=!errors.length?'Попробуй нажимать на каждую нужную долю.':Math.abs(avg)<20?'Среднее смещение в пределах 20 мс.':avg<0?'Спешишь на '+(-avg)+' мс. Дождись удара.':'Отстаёшь на '+avg+' мс. Подготовь движение раньше.';
 let bpm=+speed.value;
-if(kind===4)advice=(score>=80?'Босс побеждён! ':'Попробуй ещё раз. ')+advice;if(data.auto&&!test&&errors.length>=16){data.bpm=Math.max(55,Math.min(160,bpm+(score>=85?5:score<65?-5:0)));advice+=' Следующий темп · '+data.bpm+' BPM.'}
+if(kind===4)advice=(score>=80?'Босс побеждён! ':'Попробуй ещё раз. ')+advice;if(!custom()&&data.auto&&!test&&errors.length>=16){data.bpm=Math.max(55,Math.min(160,bpm+(score>=85?5:score<65?-5:0)));advice+=' Следующий темп · '+data.bpm+' BPM.'}
 let xp=Math.round(score/5);data.log.push({date:new Date().toLocaleDateString('ru'),name:roundName,bpm,pct:score,xp});
 data.best[roundName]=Math.max(data.best[roundName]||0,score);mark();
 msg.textContent=hits+' из '+count+' · '+score+'% · +'+xp+' XP';
 $('result').textContent=(kind===0?'Лучшая серия · '+longest+' / 50. ':'')+'Пропуски · '+(count-errors.length)+'. Лишние · '+extra+'. '+advice}
 start.onclick=async()=>{
-if(waiting)return;if(ctx)return stop();waiting=true;start.disabled=true;
+if(waiting||loading)return;if(ctx)return stop();waiting=true;start.disabled=true;$('library').inert=true;
 try{
 ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
 if(kind===6){stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});if(!ctx||document.hidden)throw Error();setupMic()}
 period=60/+speed.value;stepSize=kind===1?period/2:period;
-base=kind===8?remain:total*period;origin=ctx.currentTime+.25+(kind===8?0:4*period);index=kind===8?0:-8;
+base=kind===8?remain:total*period;origin=ctx.currentTime+.25+(kind===8?0:4*period);index=kind===8?0:-8;if(custom())startTrack();
 prev=-1;hits=extra=longest=streak=0;lastCue=null;errors=[];plot();$('result').textContent='';
 patterns=Array.from({length:4},()=>[0,1+Math.floor(Math.random()*3),4+Math.floor(Math.random()*2),6+Math.floor(Math.random()*2)]);
 events=Array.from({length:Math.round(base/stepSize)},(_,n)=>kind===1?(n%16>=8&&patterns[Math.floor(n/16)].includes(n%8)?{}:null):kind===4&&n>=16&&n<32&&n%2===0?null:{});
 if(kind===6){rec.origin=origin-ctx.currentTime;rec.beat=period;rec.start();$('mic').textContent='Идёт запись. Нажми «Стоп», чтобы сохранить дубль.'}
 start.textContent='Стоп';timer=setInterval(tick,25);tick();draw()
-}catch(e){stop();stream?.getTracks().forEach(t=>t.stop());msg.textContent=kind===6?'Проверь доступ к микрофону и открой сайт по HTTPS.':'Не удалось запустить звук. Попробуй снова.'}
-finally{waiting=false;start.disabled=false}};
+}catch(e){stop();stream?.getTracks().forEach(t=>t.stop());msg.textContent=e.message==='track-short'?'Сдвинь первую долю ближе к началу файла.':kind===6?'Проверь доступ к микрофону и открой сайт по HTTPS.':'Не удалось запустить звук. Попробуй снова.'}
+finally{waiting=false;start.disabled=false;$('library').inert=false}};
 $('tap').onpointerdown=tap;document.onkeydown=e=>{if(e.code==='Space'&&!['TEXTAREA','SELECT','SUMMARY','AUDIO','INPUT'].includes(e.target.tagName)){e.preventDefault();if(!e.repeat)tap()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});window.onpagehide=stop;
 function setupMic(){
